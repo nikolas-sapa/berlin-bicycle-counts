@@ -1,0 +1,174 @@
+@font-face {
+  font-family: Geist;
+  src: url("geist-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ground: #f2f2f2;
+  --ink: #171717;
+  --muted: #4d4d4d;
+  --rule: #c9c9c9;
+  --track: #ebebeb;
+  --qualified: #a8a8a8;
+  --accent: #006bff;
+  --accent-hover: #0059d1;
+  --mono: ui-monospace, "SF Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1rem/1.5 Geist, system-ui, sans-serif;
+}
+
+h1, h2, p, ul, ol, dl, dd { margin: 0; }
+h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.025em; }
+a { color: var(--accent-hover); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.slip {
+  width: min(960px, calc(100% - 64px));
+  margin: 40px auto 64px;
+  padding: 0 40px;
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--ink);
+  background: var(--paper);
+}
+
+.folio, .eyebrow, .selection label {
+  font: 600 .75rem/1.4 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.folio {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+h1 {
+  max-width: 19ch;
+  margin-top: 24px;
+  font-size: clamp(2.125rem, 5.5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -.065em;
+}
+
+.deck { max-width: 59ch; margin-top: 16px; }
+.provenance { margin-top: 8px; }
+.provenance, .caption, .scope, .reason { color: var(--muted); font-size: .875rem; }
+.load-status { margin: 24px 0 32px; padding: 12px 0; border-top: 1px solid var(--rule); }
+
+.selection { display: grid; gap: 8px; max-width: 100%; padding: 24px 0; }
+.selection select {
+  width: min(100%, 34rem);
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.comparison-periods { margin-bottom: 8px; font-size: .875rem; font-weight: 600; overflow-wrap: anywhere; }
+.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.metric { padding: 16px 24px 12px 0; min-width: 0; }
+.metric + .metric { padding-right: 0; padding-left: 24px; border-left: 1px solid var(--rule); }
+.change {
+  margin: 4px 0 8px;
+  font-size: clamp(1.875rem, 5.4vw, 3.5rem);
+  line-height: 1.07;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.06em;
+  overflow-wrap: anywhere;
+}
+.comparable .change { color: var(--accent-hover); }
+.change.unavailable { font-size: 1.375rem; letter-spacing: -.035em; color: var(--muted); }
+.change-track { position: relative; height: 12px; background: var(--track); }
+.change-track::after { content: ""; position: absolute; inset: -2px auto -2px 50%; border-left: 1px solid var(--muted); }
+.change-track span { position: absolute; height: 100%; background: var(--ink); }
+.comparable .change-track span { background: var(--accent); }
+.totals { margin-top: 8px; font-size: .875rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.reason { margin-top: 4px; }
+.findings > .caption { margin-top: 4px; }
+.scope { margin-top: 8px; }
+.findings { padding-bottom: 24px; }
+
+.coverage { padding: 24px 0; border-top: 1px solid var(--ink); }
+.section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.coverage-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 12px 0 16px;
+  padding: 0;
+  list-style: none;
+  font-size: .8125rem;
+}
+.coverage-key li { display: flex; gap: 6px; align-items: center; }
+.swatch { width: 12px; height: 12px; flex: none; }
+.missing { background: var(--track); outline: 1px solid var(--muted); outline-offset: -1px; }
+.unmatched { background: var(--qualified); }
+.matched { background: var(--ink); }
+.coverage-row + .coverage-row { margin-top: 12px; }
+.coverage-label { font-size: .875rem; font-weight: 600; }
+.coverage-track { display: flex; height: 12px; margin: 4px 0; }
+.coverage-track span { height: 100%; }
+.coverage-description { color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.coverage > .scope { margin-top: 16px; max-width: 78ch; }
+
+.evidence, .sources { border-top: 1px solid var(--ink); }
+summary { min-height: 44px; padding: 16px 0; color: var(--accent-hover); cursor: pointer; }
+summary:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+summary .eyebrow { margin-left: 4px; }
+summary strong { margin-left: 8px; font-size: 1.125rem; }
+.evidence-body { padding: 0 0 24px; }
+.examples { list-style: none; padding: 0; margin: 12px 0; }
+.example { border-top: 1px solid var(--rule); padding: 12px 0; }
+.example-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.example-periods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin-top: 8px; }
+.example dt { font-size: .875rem; font-weight: 600; }
+.example dd { color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
+#case-notes { margin-top: 16px; }
+#notes { padding-left: 20px; margin-top: 4px; }
+.sources { padding: 16px 0 24px; }
+.sources ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; column-gap: 24px; }
+.sources a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .slip { width: 100%; margin: 0; padding: 0 16px; border-inline: 0; border-bottom: 0; }
+  .folio { padding: 12px 0; }
+  h1 { margin-top: 16px; }
+  .deck { margin-top: 12px; }
+  .selection { padding: 16px 0; }
+  .metric { padding-right: 12px; }
+  .metric + .metric { padding-left: 12px; }
+  .example-periods { grid-template-columns: minmax(0, 1fr); }
+}

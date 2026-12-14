@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Berlin Bicycle Counts | Field Evidence</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="slip">
+    <header class="masthead">
+      <p class="folio"><span>Berlin / Bicycle Counts</span><span>Field Evidence</span></p>
+      <h1>Did bicycle traffic fall, or did the counter stop counting?</h1>
+      <p class="deck">Check whether a year-on-year headline holds up when both periods use the same counting hours.</p>
+      <p class="provenance">Source: <span id="attribution">Berliner Senatsverwaltung</span> · Dated bicycle-count workbooks</p>
+    </header>
+
+    <p id="load-status" class="load-status" role="status" hidden></p>
+    <p id="load-error" class="load-status" role="alert" hidden></p>
+    <noscript><p class="load-status">JavaScript is required to read the frozen evidence. No comparison is shown.</p></noscript>
+
+    <div id="slip-body" hidden>
+      <div class="selection">
+        <label for="comparison">Monitored station and periods</label>
+        <select id="comparison" disabled></select>
+      </div>
+      <p id="selection-status" class="sr-only" role="status"></p>
+
+      <section class="findings" aria-label="Year-on-year comparison">
+        <p id="comparison-periods" class="comparison-periods"></p>
+        <div class="metrics">
+          <section class="metric" aria-labelledby="raw-label">
+            <h2 id="raw-label" class="eyebrow">01 / Raw recorded</h2>
+            <p id="raw-change" class="change"></p>
+            <div class="change-track" aria-hidden="true"><span id="raw-bar"></span></div>
+            <p id="raw-totals" class="totals"></p>
+            <p id="raw-reason" class="reason" hidden></p>
+          </section>
+          <section class="metric comparable" aria-labelledby="matched-label">
+            <h2 id="matched-label" class="eyebrow">02 / Same counting hours</h2>
+            <p id="matched-change" class="change"></p>
+            <div class="change-track" aria-hidden="true"><span id="matched-bar"></span></div>
+            <p id="matched-totals" class="totals"></p>
+            <p id="matched-reason" class="reason" hidden></p>
+          </section>
+        </div>
+        <p id="change-key" class="caption" hidden>Shared scale for this comparison: decreases left, increases right.</p>
+        <p class="scope">Counts are bicycle passings at this station, not unique people or a Berlin-wide total.</p>
+      </section>
+
+      <section class="coverage" aria-labelledby="coverage-title">
+        <div class="section-heading">
+          <h2 id="coverage-title">Counting coverage</h2>
+          <p id="matched-hours" class="eyebrow"></p>
+        </div>
+        <ul class="coverage-key" aria-label="Coverage legend">
+          <li><span class="swatch missing" aria-hidden="true"></span>Missing / unqualified</li>
+          <li><span class="swatch unmatched" aria-hidden="true"></span>Qualified, not matched</li>
+          <li><span class="swatch matched" aria-hidden="true"></span>Matched</li>
+        </ul>
+        <div id="coverage-rows"></div>
+        <p class="scope">Matched hours share the same month, weekday occurrence and hour of day, with a qualifying observation in both periods. This does not estimate bicycle traffic while the counter was offline or explain why counts changed.</p>
+      </section>
+
+      <details class="evidence">
+        <summary><span class="eyebrow">03 / Inspect</span><strong>Evidence</strong></summary>
+        <div class="evidence-body">
+          <h2>Workbook row examples</h2>
+          <p class="caption">Timestamps and sheet / row references come from the frozen evidence. Raw values are bicycle passings.</p>
+          <ol id="examples" class="examples"></ol>
+          <p id="no-examples" hidden>No row examples supplied for this comparison.</p>
+          <section id="case-notes" hidden>
+            <h2>Comparison notes</h2>
+            <ul id="notes"></ul>
+          </section>
+        </div>
+      </details>
+
+      <footer class="sources">
+        <p class="eyebrow">04 / Sources</p>
+        <ul>
+          <li><a id="source-link">Dated bicycle-count workbooks</a></li>
+          <li><a id="report-link">Official counter report</a></li>
+        </ul>
+        <p class="caption">2026 freshness note: frozen workbook comparison, not a live feed or a check of current counter status.</p>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
